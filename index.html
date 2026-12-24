@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Eclipse Launcher scripting API 3 documentation for Lua, Python and JavaScript.">
+<title>Developer guide · Eclipse API Docs</title><link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><script src="assets/site.js" defer></script></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><button id="menu" class="icon-button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<a class="brand" href="index.html"><span class="eclipse-logo" aria-hidden="true"></span><span>Eclipse <b>API Docs</b></span></a>
+<span class="version">API 3</span><button class="search-open" id="open-search" aria-label="Search documentation"><span>⌕</span> Search documentation <kbd>Ctrl K</kbd></button>
+<button class="icon-button" id="theme" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+<a class="repo" href="https://github.com/m4theuswtfkkj/eclipse-api-docs">GitHub ↗</a></header>
+<div class="layout"><aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+<p class="nav-title">Documentation</p><nav><a href="index.html" aria-current="page">Developer guide</a><a href="examples.html">Worked examples</a><a href="advanced.html">Advanced concepts</a><a href="api-reference.html">API reference</a><a href="modpe.html">ModPE compatibility</a></nav><details ><summary>API namespaces <span>58</span></summary><nav class="namespaces"><a href="api-reference.html#block">Block</a><a href="api-reference.html#eclipse">Eclipse</a><a href="api-reference.html#eclipseanim">Eclipse.anim</a><a href="api-reference.html#eclipseapi">Eclipse.api</a><a href="api-reference.html#eclipseaudio">Eclipse.audio</a><a href="api-reference.html#eclipsebus">Eclipse.bus</a><a href="api-reference.html#eclipsecamera">Eclipse.camera</a><a href="api-reference.html#eclipsechat">Eclipse.chat</a><a href="api-reference.html#eclipsecinema">Eclipse.cinema</a><a href="api-reference.html#eclipsecolor">Eclipse.color</a><a href="api-reference.html#eclipsecommands">Eclipse.commands</a><a href="api-reference.html#eclipsecrosshair">Eclipse.crosshair</a><a href="api-reference.html#eclipsecustomentity">Eclipse.customEntity</a><a href="api-reference.html#eclipsedebug">Eclipse.debug</a><a href="api-reference.html#eclipsedevice">Eclipse.device</a><a href="api-reference.html#eclipseentity">Eclipse.entity</a><a href="api-reference.html#eclipseevents">Eclipse.events</a><a href="api-reference.html#eclipsegame">Eclipse.game</a><a href="api-reference.html#eclipsehand">Eclipse.hand</a><a href="api-reference.html#eclipsehttp">Eclipse.http</a><a href="api-reference.html#eclipsehud">Eclipse.hud</a><a href="api-reference.html#eclipseinfo">Eclipse.info</a><a href="api-reference.html#eclipseinventory">Eclipse.inventory</a><a href="api-reference.html#eclipsemath">Eclipse.math</a><a href="api-reference.html#eclipsemobs">Eclipse.mobs</a><a href="api-reference.html#eclipsemodel">Eclipse.model</a><a href="api-reference.html#eclipsenet">Eclipse.net</a><a href="api-reference.html#eclipseoptions">Eclipse.options</a><a href="api-reference.html#eclipsepackets">Eclipse.packets</a><a href="api-reference.html#eclipseparticles">Eclipse.particles</a><a href="api-reference.html#eclipseplayer">Eclipse.player</a><a href="api-reference.html#eclipseraycast">Eclipse.raycast</a><a href="api-reference.html#eclipseregistry">Eclipse.registry</a><a href="api-reference.html#eclipserender">Eclipse.render</a><a href="api-reference.html#eclipserender3d">Eclipse.render3d</a><a href="api-reference.html#eclipsescreen">Eclipse.screen</a><a href="api-reference.html#eclipsesettings">Eclipse.settings</a><a href="api-reference.html#eclipseshader">Eclipse.shader</a><a href="api-reference.html#eclipsesky">Eclipse.sky</a><a href="api-reference.html#eclipsestorage">Eclipse.storage</a><a href="api-reference.html#eclipsetexture">Eclipse.texture</a><a href="api-reference.html#eclipsetime">Eclipse.time</a><a href="api-reference.html#eclipsetimer">Eclipse.timer</a><a href="api-reference.html#eclipsetouch">Eclipse.touch</a><a href="api-reference.html#eclipsetouchcircle">Eclipse.touchCircle</a><a href="api-reference.html#eclipseui">Eclipse.ui</a><a href="api-reference.html#eclipseuianim">Eclipse.uiAnim</a><a href="api-reference.html#eclipsevec3">Eclipse.vec3</a><a href="api-reference.html#eclipsewaypoints">Eclipse.waypoints</a><a href="api-reference.html#eclipseworld">Eclipse.world</a><a href="api-reference.html#entity">Entity</a><a href="api-reference.html#globals">Globals</a><a href="api-reference.html#item">Item</a><a href="api-reference.html#level">Level</a><a href="api-reference.html#modpe">ModPE</a><a href="api-reference.html#player">Player</a><a href="api-reference.html#server">Server</a><a href="api-reference.html#modpe-constants">ModPE constants</a></nav></details>
+</aside><main id="content" tabindex="-1"><div class="breadcrumbs">Documentation <span>/</span> Developer guide</div>
+<h1 id="eclipse-launcher--mod-developer-guide">Eclipse Launcher — Mod
+Developer Guide</h1>
+<p><strong>Launcher 1.0 stable · Script API 3 · Lua, JavaScript (ES6)
+and Python</strong></p>
+<p>Eclipse provides a shared scripting API and a compatibility layer for
+ModPE/BlockLauncher scripts. This guide targets MCPE 0.14.3 and 0.15.10
+on ARM32 and the ARM64 compatibility runtime.</p>
+<ul>
+<li><a href="api-reference.html">Public binding reference</a> — method
+signatures, arguments, return values, restrictions and constants.</li>
+<li><a href="modpe.html">ModPE compatibility and migration</a></li>
+<li><a href="examples.html">Worked examples in all three
+languages</a></li>
+<li><a href="advanced.html">Advanced API concepts</a> — structured
+definitions, visual effects, touch widgets, packets and
+compatibility.</li>
+</ul>
+<h2 id="before-you-begin">Before you begin</h2>
+<p>A mod is a script that asks Eclipse to perform supported operations.
+It does not need to include any launcher code, Minecraft binaries, or
+external libraries. Start with a single script, then use a ZIP bundle
+when you want to distribute multiple scripts or configuration
+together.</p>
+<p>A useful mental model is <strong>load → register → react → clean
+up</strong>:</p>
+<ol type="1">
+<li>At load time, declare preferences and register callbacks.</li>
+<li>When the player joins a world or an event occurs, read the available
+state.</li>
+<li>Update only the resources your mod owns.</li>
+<li>When the player leaves or disables the mod, release temporary
+drawings and effects.</li>
+</ol>
+<h2 id="1-language-compatibility">1. Language compatibility</h2>
+<p>All three languages expose the same public API names, argument order,
+return conventions, events, timers and permission rules. You can choose
+the language that is most comfortable for you without having to learn a
+different set of Eclipse methods.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Extension</th>
+<th>Language</th>
+<th>Available language features</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.lua</code></td>
+<td>Lua</td>
+<td>Core Lua, string, table, math and bit32. No package/require, file or
+OS libraries.</td>
+</tr>
+<tr class="even">
+<td><code>.js</code></td>
+<td>JavaScript</td>
+<td>Interpreted ES6 subset. Not Node.js or a browser.</td>
+</tr>
+<tr class="odd">
+<td><code>.py</code></td>
+<td>Python</td>
+<td>Restricted Python subset. Not CPython; no pip, arbitrary imports or
+native extensions.</td>
+</tr>
+</tbody>
+</table>
+<p>Use positional arguments and the exact case of the method name. All
+three languages use dot-style calls (including Lua:
+<code>Eclipse.hud.text(...)</code>, not
+<code>Eclipse.hud:text(...)</code>). The shared API accepts normal
+strings, booleans, numbers, arrays/lists, objects/tables/dictionaries
+and callbacks. A returned array is zero-indexed in JS/Python and
+one-indexed in Lua. Returned data objects are JS objects, Lua tables or
+Python dictionaries. Object results containing callable methods support
+dot-style method access in Python.</p>
+<p>For Lua arguments, a table with contiguous integer keys starting at
+one becomes an array; a keyed table becomes an object. An empty Lua
+table is treated as an object. Preserve booleans as true/false or
+True/False, rather than strings. Null/undefined values are represented
+as nil in Lua and None in Python. Identity of converted data objects is
+not guaranteed across calls; treat data results as snapshots. Language
+built-ins (such as print) may differ. Only the public APIs listed here
+are intended for portable third-party mods.</p>
+<p>External mods are sandboxed. Multiplayer restricts external mods to
+permitted visual/information operations; gameplay mutations are
+restricted to local worlds. Game features may differ between versions. A
+method may return a fallback or do nothing when unavailable, even though
+it exists in all three languages. API equivalence is not a guarantee of
+identical Minecraft behavior on every build.</p>
+<h2 id="2-your-first-mod">2. Your first mod</h2>
+<p>Save a UTF-8 text file with the appropriate extension, import it in
+the launcher's <strong>Mods</strong> page, enable it and enter a local
+world.</p>
+<h3 id="lua">Lua</h3>
+<pre class="lua"><code>-- @name Hello Eclipse
+-- @version 1.0
+-- @minApi 3
+-- @versions 0.14.3, 0.15.10
+Eclipse.events.on("worldJoin", function()
+    Eclipse.ui.showChat("Hello! MCPE " .. Eclipse.getVersion())
+end)</code></pre>
+<h3 id="javascript-es6">JavaScript (ES6)</h3>
+<pre class="js"><code>// @name Hello Eclipse
+// @version 1.0
+// @minApi 3
+// @versions 0.14.3, 0.15.10
+Eclipse.events.on("worldJoin", () =&gt; {
+    Eclipse.ui.showChat("Hello! MCPE " + Eclipse.getVersion());
+});</code></pre>
+<h3 id="python">Python</h3>
+<pre class="python"><code># @name Hello Eclipse
+# @version 1.0
+# @minApi 3
+# @versions 0.14.3, 0.15.10
+def welcome():
+    Eclipse.ui.showChat("Hello! MCPE " + Eclipse.getVersion())
+
+Eclipse.events.on("worldJoin", welcome)</code></pre>
+<p>The message appears when the world-join event is delivered. Enabling
+a mod after joining a world does not necessarily replay that event. For
+a complete working example, follow the <a href="examples.html#2-build-an-fps-hud">FPS HUD tutorial</a>. It
+demonstrates options, a persistent HUD toggle, a chat command, an input
+shortcut and cleanup.</p>
+<h2 id="3-metadata-and-packaging">3. Metadata and packaging</h2>
+<p>Place metadata in comments within the first 40 lines. Use
+<code>//</code> in JS, <code>--</code> in Lua, and <code>#</code> in
+Python.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Directive</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>@name</code></td>
+<td>Display name.</td>
+</tr>
+<tr class="even">
+<td><code>@author</code> / <code>@authors</code></td>
+<td>Author names.</td>
+</tr>
+<tr class="odd">
+<td><code>@description</code></td>
+<td>Short description.</td>
+</tr>
+<tr class="even">
+<td><code>@version</code></td>
+<td>Mod version, independent of the launcher.</td>
+</tr>
+<tr class="odd">
+<td><code>@versions</code></td>
+<td>Supported MCPE versions, separated by commas, semicolons or
+whitespace.</td>
+</tr>
+<tr class="even">
+<td><code>@minApi</code> / <code>@api</code></td>
+<td>Minimum Eclipse API level.</td>
+</tr>
+<tr class="odd">
+<td><code>@maxApi</code></td>
+<td>Maximum API level; 0 means no declared maximum.</td>
+</tr>
+<tr class="even">
+<td><code>@category</code></td>
+<td>Mod category (e.g. HUD, Visual, Utility).</td>
+</tr>
+<tr class="odd">
+<td><code>@icon</code></td>
+<td>Relative icon path in a bundle.</td>
+</tr>
+<tr class="even">
+<td><code>@option</code></td>
+<td>Option in `type</td>
+</tr>
+</tbody>
+</table>
+<p>Example: <code>@option boolean|showHud|Show HUD|true</code>. Keep
+keys and IDs stable across mod updates.</p>
+<p>To distribute multiple mods, ZIP the scripts with
+<code>manifest.json</code> (or <code>eclipse-bundle.json</code>) at the
+root. Paths are relative to the archive. Example:</p>
+<pre class="json"><code>{
+  "id": "my_bundle",
+  "name": "My Bundle",
+  "version": "1.0",
+  "authors": ["Your name"],
+  "minApiVersion": 3,
+  "mods": [
+    {
+      "id": "hello_eclipse",
+      "name": "Hello Eclipse",
+      "type": "lua",
+      "script": "hello.lua",
+      "defaultEnabled": true,
+      "supportedVersions": ["0.14.3", "0.15.10"],
+      "options": [
+        {"key": "showHud", "title": "Show HUD", "type": "boolean", "default": "true"},
+        {"key": "scale", "title": "Scale", "type": "slider", "min": 1, "max": 3, "step": 0.1, "default": "2"},
+        {"key": "style", "title": "Style", "type": "choice", "choices": ["simple", "full"], "default": "simple"}
+      ]
+    }
+  ]
+}</code></pre>
+<p>Additional bundle fields: <code>description</code>,
+<code>icon</code>, <code>maxApiVersion</code>, <code>changelog</code>,
+<code>releasedAt</code>, <code>releaseChannel</code>. Each mod can also
+declare <code>authors</code>, <code>description</code>,
+<code>icon</code>, <code>version</code>, <code>category</code>,
+<code>minApiVersion</code>, <code>maxApiVersion</code>, and
+<code>downloadUrl</code> for URL-based installation. Option fields
+include <code>category</code>, <code>minValue</code>,
+<code>maxValue</code>, <code>stepValue</code>, and
+<code>defaultValue</code>. See the <a href="examples.html#3-package-a-mod-bundle">bundle packaging tutorial</a>.
+A manifest does not grant official privileges.</p>
+<h2 id="4-lifecycle-and-events">4. Lifecycle and events</h2>
+<p>Register callbacks once, at script load, with
+<code>Eclipse.events.on(eventName, callback)</code>. Multiple callbacks
+can listen to the same event. The host ticks at approximately 20 Hz,
+including in menus; ticks are not render frames. Prefer events to
+polling. Global legacy callbacks and aliases are documented in <a href="modpe.html">ModPE</a>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Event</th>
+<th>Arguments in order</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tick</code></td>
+<td>tick counter</td>
+</tr>
+<tr class="even">
+<td><code>worldJoin</code>, <code>worldLeave</code>,
+<code>unload</code></td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td><code>optionChange</code></td>
+<td>key, value (string)</td>
+</tr>
+<tr class="even">
+<td><code>keybind</code></td>
+<td>phase, code</td>
+</tr>
+<tr class="odd">
+<td><code>attack</code></td>
+<td>attacker, target</td>
+</tr>
+<tr class="even">
+<td><code>destroyBlock</code>, <code>startDestroyBlock</code></td>
+<td>x, y, z, face</td>
+</tr>
+<tr class="odd">
+<td><code>useItem</code></td>
+<td>x, y, z, itemId, blockId, face, itemData, blockData (some may be
+0)</td>
+</tr>
+<tr class="even">
+<td><code>chat</code></td>
+<td>typed message</td>
+</tr>
+<tr class="odd">
+<td><code>chatReceived</code></td>
+<td>two hook-provided strings</td>
+</tr>
+<tr class="even">
+<td><code>entityHurt</code></td>
+<td>attacker (possibly 0), victim, damage</td>
+</tr>
+<tr class="odd">
+<td><code>death</code></td>
+<td>attacker (possibly 0), victim</td>
+</tr>
+<tr class="even">
+<td><code>screenChange</code></td>
+<td>current screen, previous screen</td>
+</tr>
+<tr class="odd">
+<td><code>touch</code></td>
+<td>action, x, y</td>
+</tr>
+<tr class="even">
+<td><code>longPress</code>, <code>doubleTap</code></td>
+<td>x, y</td>
+</tr>
+<tr class="odd">
+<td><code>swipe</code></td>
+<td>direction, dx, dy, x, y</td>
+</tr>
+<tr class="even">
+<td><code>widgetTap</code></td>
+<td>id</td>
+</tr>
+<tr class="odd">
+<td><code>widgetDrag</code></td>
+<td>id, x, y</td>
+</tr>
+<tr class="even">
+<td><code>serverConnect</code></td>
+<td>host, port</td>
+</tr>
+<tr class="odd">
+<td><code>serverDisconnect</code></td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td><code>blockBreak</code>, <code>blockPlace</code></td>
+<td>x, y, z, face, cancelled</td>
+</tr>
+<tr class="odd">
+<td><code>beforeAttack</code></td>
+<td>attacker, target, cancelled</td>
+</tr>
+<tr class="even">
+<td><code>itemUse</code></td>
+<td>itemId, aux, cancelled</td>
+</tr>
+<tr class="odd">
+<td><code>packetReceived</code></td>
+<td>packet ID, two hook-provided strings</td>
+</tr>
+<tr class="even">
+<td><code>packetSent</code></td>
+<td>packet ID</td>
+</tr>
+<tr class="odd">
+<td><code>bus</code></td>
+<td>channel, data</td>
+</tr>
+<tr class="even">
+<td><code>bus:CHANNEL</code></td>
+<td>data</td>
+</tr>
+<tr class="odd">
+<td><code>httpResponse</code></td>
+<td>request ID, status, body</td>
+</tr>
+<tr class="even">
+<td><code>httpError</code></td>
+<td>request ID, error</td>
+</tr>
+<tr class="odd">
+<td><code>customBlockBreak</code></td>
+<td>custom ID, x, y, z</td>
+</tr>
+<tr class="even">
+<td><code>customItemUse</code></td>
+<td>custom ID, itemId, aux</td>
+</tr>
+</tbody>
+</table>
+<p>Event availability depends on the MCPE version and the active game
+session. Events are queued notifications, not synchronous cancellation
+hooks. Returning false or calling legacy <code>preventDefault()</code>
+does not cancel an action that already occurred. Boolean event arguments
+are booleans in API 3 across all interpreters.</p>
+<p>Example: clean up only your own HUD on world exit.</p>
+<pre class="lua"><code>Eclipse.events.on("worldLeave", function()
+    Eclipse.render.remove("coords")
+end)</code></pre>
+<h2 id="5-hud-and-rendering">5. HUD and rendering</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Positional arguments and defaults</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Eclipse.hud.text</code></td>
+<td>id, text, x=0.02, y=0.14, color="#FFFFFFFF", scale=2, layer=10,
+screen="world"</td>
+</tr>
+<tr class="even">
+<td><code>Eclipse.hud.rect</code></td>
+<td>id, x=0.02, y=0.12, width=0.25, height=0.06, color="#9912131C",
+layer=0, screen="world", borderPx=0, borderColor="#00000000"</td>
+</tr>
+<tr class="odd">
+<td><code>Eclipse.render.text</code></td>
+<td>same as hud.text, default screen="always"</td>
+</tr>
+<tr class="even">
+<td><code>Eclipse.render.rect</code></td>
+<td>same as hud.rect, default screen="always", color="#CC12141E"</td>
+</tr>
+<tr class="odd">
+<td><code>Eclipse.render.panel</code></td>
+<td>id, x, y, width, height, background, borderColor, borderPx, layer,
+screen</td>
+</tr>
+<tr class="even">
+<td><code>Eclipse.render.remove</code></td>
+<td>id</td>
+</tr>
+<tr class="odd">
+<td><code>Eclipse.hud.toast</code></td>
+<td>message, color="#FF6366F1", durationMs=4000</td>
+</tr>
+<tr class="even">
+<td><code>Eclipse.hud.getFps</code></td>
+<td>no arguments; current FPS</td>
+</tr>
+</tbody>
+</table>
+<p>HUD position and size are normalized (0–1, top-left origin). Colors
+use #RRGGBB or #AARRGGBB (alpha first). Higher layers render above lower
+layers. Use stable distinct IDs for text and background. HUD
+text/rectangle IDs are scoped to the mod. Reusing an ID updates the
+element. Screen filter <code>world</code> limits rendering to the game
+HUD; <code>always</code> also allows menus.</p>
+<p>Avoid global <code>hud.clear()</code>, <code>render.clear()</code>
+and <code>Eclipse.clearHud()</code> when you only want to remove your
+own element. Use <code>render.remove(id)</code> for text and rectangles;
+for other resources, use the matching removal method in their namespace.
+Additional shape, text-measurement, text-box, image and 3D rendering
+methods are listed in the <a href="api-reference.html">binding
+reference</a>.</p>
+<h3 id="position-hud-in-javascript">Position HUD in JavaScript</h3>
+<pre class="js"><code>Eclipse.events.on("tick", tick =&gt; {
+    if (tick % 5 !== 0 || !Eclipse.player.inWorld()) return;
+    const pos = Eclipse.player.getPos();
+    const text = [pos.x, pos.y, pos.z].map(Math.floor).join(", ");
+    Eclipse.hud.text("coords", "XYZ: " + text, 0.03, 0.28);
+});
+Eclipse.events.on("worldLeave", () =&gt; Eclipse.render.remove("coords"));</code></pre>
+<h3 id="position-hud-in-lua">Position HUD in Lua</h3>
+<pre class="lua"><code>Eclipse.events.on("tick", function(tick)
+    if tick % 5 ~= 0 or not Eclipse.player.inWorld() then return end
+    local p = Eclipse.player.getPos()
+    local text = string.format("XYZ: %d, %d, %d", math.floor(p.x), math.floor(p.y), math.floor(p.z))
+    Eclipse.hud.text("coords", text, 0.03, 0.28)
+end)
+Eclipse.events.on("worldLeave", function() Eclipse.render.remove("coords") end)</code></pre>
+<h3 id="position-hud-in-python">Position HUD in Python</h3>
+<pre class="python"><code>def draw_coords(tick):
+    if tick % 5 != 0 or not Eclipse.player.inWorld():
+        return
+    p = Eclipse.player.getPos()
+    text = "XYZ: " + str(math.floor(p["x"])) + ", " + str(math.floor(p["y"])) + ", " + str(math.floor(p["z"]))
+    Eclipse.hud.text("coords", text, 0.03, 0.28)
+
+def clear_coords():
+    Eclipse.render.remove("coords")
+
+Eclipse.events.on("tick", draw_coords)
+Eclipse.events.on("worldLeave", clear_coords)</code></pre>
+<h2 id="6-reading-game-state-and-configuring-mods">6. Reading game state
+and configuring mods</h2>
+<table>
+<thead>
+<tr class="header">
+<th>API</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Eclipse.getVersion()</code></td>
+<td>Current MCPE version, not launcher version.</td>
+</tr>
+<tr class="even">
+<td><code>Eclipse.apiVersion</code> /
+<code>Eclipse.getApiVersion()</code></td>
+<td>Numerical script API level.</td>
+</tr>
+<tr class="odd">
+<td><code>Eclipse.getTicks()</code>, <code>Eclipse.getFps()</code></td>
+<td>Host tick counter and measured FPS.</td>
+</tr>
+<tr class="even">
+<td><code>Eclipse.player.getPos()</code></td>
+<td>Data object with x, y, z.</td>
+</tr>
+<tr class="odd">
+<td><code>Eclipse.player.getX/Y/Z()</code>, <code>getPitch()</code>,
+<code>getYaw()</code></td>
+<td>Player coordinates and angles.</td>
+</tr>
+<tr class="even">
+<td><code>Eclipse.player.inWorld()</code></td>
+<td>Whether there is an active world.</td>
+</tr>
+<tr class="odd">
+<td><code>Eclipse.player.getHealth()</code>,
+<code>getMaxHealth()</code></td>
+<td>Player health.</td>
+</tr>
+<tr class="even">
+<td><code>Eclipse.world.getTile(x,y,z)</code>,
+<code>getData(x,y,z)</code></td>
+<td>Block ID and metadata.</td>
+</tr>
+<tr class="odd">
+<td><code>Eclipse.game.isMultiplayer()</code>,
+<code>getServerInfo()</code></td>
+<td>Current session information.</td>
+</tr>
+<tr class="even">
+<td><code>Eclipse.getOption(key, fallback)</code>,
+<code>getOptionBool(key, fallback)</code></td>
+<td>Read text/boolean preferences.</td>
+</tr>
+<tr class="odd">
+<td><code>Eclipse.options.getNumber(key, fallback)</code></td>
+<td>Read a numeric preference.</td>
+</tr>
+<tr class="even">
+<td><code>Eclipse.settings.addToggle(key,title,default,category?)</code></td>
+<td>Register a toggle.</td>
+</tr>
+<tr class="odd">
+<td><code>Eclipse.settings.addSlider(key,title,min,max,step,default,category?)</code></td>
+<td>Register a slider.</td>
+</tr>
+<tr class="even">
+<td><code>Eclipse.settings.addChoice(key,title,choices,default,category?)</code></td>
+<td>Register a list of choices.</td>
+</tr>
+<tr class="odd">
+<td><code>Eclipse.settings.addText(key,title,default,category?)</code></td>
+<td>Register a text option.</td>
+</tr>
+<tr class="even">
+<td><code>Eclipse.storage.get(key, fallback)</code>,
+<code>set(key,value)</code></td>
+<td>Persist text values per mod.</td>
+</tr>
+<tr class="odd">
+<td><code>Eclipse.storage.has(key)</code>, <code>keys()</code>,
+<code>remove(key)</code>, <code>clear()</code></td>
+<td>Manage mod storage. In API 3, legacy has/keys may not reflect values
+written via set; prefer get with a fallback.</td>
+</tr>
+<tr class="even">
+<td><code>Eclipse.log(message)</code></td>
+<td>Write to the diagnostic log.</td>
+</tr>
+</tbody>
+</table>
+<p>Register dynamic settings once. Bundle authors can instead declare
+options in the manifest. Save persistent data on changes, not every
+tick. Never store credentials in mod storage.</p>
+<p>Example of option registration and change handling (JS):</p>
+<pre class="js"><code>Eclipse.settings.addSlider("scale", "HUD scale", 1, 3, 0.1, 2);
+Eclipse.settings.onChange((key, value) =&gt; {
+    if (key === "scale") Eclipse.log("Scale: " + value);
+});</code></pre>
+<h2 id="7-commands-shortcuts-and-timers">7. Commands, shortcuts and
+timers</h2>
+<p><code>Eclipse.commands.register(name, description, callback)</code>
+returns whether registration succeeds. The shorter
+<code>register(name, callback)</code> form is supported. Commands begin
+with a dot in chat; list registered commands with <code>.help</code>.
+The callback receives the array/list of arguments and the raw command
+without the leading dot. Arguments are whitespace-separated, not
+shell-style quoted arguments. Use <code>commands.unregister(name)</code>
+and <code>commands.list()</code> for management.</p>
+<pre class="python"><code>def my_position(args, raw):
+    if Eclipse.player.inWorld():
+        pos = Eclipse.player.getPos()
+        Eclipse.ui.showChat("X: " + str(pos["x"]))
+
+Eclipse.commands.register("mypos", "Show your position", my_position)</code></pre>
+<p>Input shortcuts are configured by the player in
+<strong>Keys</strong>. Registering <code>keybind</code> makes an enabled
+mod handle its shortcut instead of toggling its enabled state. Phase is
+"down" or "up"; codes are Android key codes or -1 (left mouse), -2
+(right), -3 (middle), -6 (forward). Repeated key-down events are
+ignored. Treat only "down" for toggle actions.</p>
+<pre class="lua"><code>Eclipse.events.on("keybind", function(phase, code)
+    if phase == "down" then
+        Eclipse.ui.showTip("Shortcut pressed")
+    end
+end)</code></pre>
+<p>Timers run on the host tick. The delay is approximate, not a separate
+thread:</p>
+<ul>
+<li><code>Eclipse.timer.setTimeout(callback, delayMs)</code>: one-shot
+timer, returns ID.</li>
+<li><code>Eclipse.timer.setInterval(callback, intervalMs)</code>:
+repeating timer.</li>
+<li><code>Eclipse.timer.clearTimeout(id)</code> /
+<code>clearInterval(id)</code>: cancellation.</li>
+<li><code>Eclipse.timer.ticks()</code>: host ticks.</li>
+</ul>
+<pre class="js"><code>const timer = Eclipse.timer.setInterval(() =&gt; {
+    if (Eclipse.player.inWorld()) Eclipse.log("FPS: " + Eclipse.getFps());
+}, 5000);
+Eclipse.events.on("unload", () =&gt; Eclipse.timer.clearInterval(timer));</code></pre>
+<h2 id="8-specialized-namespaces-and-examples">8. Specialized namespaces
+and examples</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Namespace</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>player</code>, <code>entity</code>, <code>mobs</code>,
+<code>world</code>, <code>inventory</code>, <code>raycast</code></td>
+<td>Game information and permitted local gameplay operations.</td>
+</tr>
+<tr class="even">
+<td><code>hud</code>, <code>render</code>, <code>render3d</code>,
+<code>ui</code>, <code>screen</code></td>
+<td>Screen elements, 3D geometry and interface.</td>
+</tr>
+<tr class="odd">
+<td><code>crosshair</code>, <code>touchCircle</code>,
+<code>touch</code></td>
+<td>Crosshair, touch indicator and widgets.</td>
+</tr>
+<tr class="even">
+<td><code>model</code>, <code>anim</code>, <code>hand</code>,
+<code>camera</code>, <code>cinema</code>, <code>uiAnim</code></td>
+<td>Visual transforms, animation, camera.</td>
+</tr>
+<tr class="odd">
+<td><code>sky</code>, <code>shader</code>, <code>texture</code>,
+<code>particles</code>, <code>waypoints</code></td>
+<td>Visual resources and markers.</td>
+</tr>
+<tr class="even">
+<td><code>settings</code>, <code>options</code>, <code>storage</code>,
+<code>commands</code>, <code>events</code>, <code>timer</code></td>
+<td>Settings, data and lifecycle.</td>
+</tr>
+<tr class="odd">
+<td><code>game</code>, <code>info</code>, <code>device</code>,
+<code>debug</code>, <code>time</code>, <code>math</code>,
+<code>vec3</code>, <code>color</code></td>
+<td>Game utilities, information and math.</td>
+</tr>
+<tr class="even">
+<td><code>registry</code>, <code>customEntity</code></td>
+<td>Local custom content; not modern native Bedrock registries.</td>
+</tr>
+<tr class="odd">
+<td><code>bus</code></td>
+<td>Inter-mod messaging.</td>
+</tr>
+<tr class="even">
+<td><code>chat</code>, <code>net</code>, <code>http</code>,
+<code>packets</code></td>
+<td>Communication information and runtime-restricted operations. HTTP
+emits response/error events.</td>
+</tr>
+<tr class="odd">
+<td><code>audio</code></td>
+<td>Existing audio resource playback.</td>
+</tr>
+<tr class="even">
+<td><code>api</code></td>
+<td>Runtime public method introspection.</td>
+</tr>
+</tbody>
+</table>
+<p>Use the <a href="api-reference.html">binding reference</a> to look up
+methods, their arguments, return values, descriptions and compatibility
+notes.</p>
+<p><strong>Local marker with structured data:</strong> script options
+are editable by the player; use the same API values regardless of script
+language.</p>
+<pre class="lua"><code>local options = {x=0.02, y=0.25}
+Eclipse.hud.text("marker", "Home", options.x, options.y, "#FF80D8FF", 1.5)</code></pre>
+<p><strong>Discover a namespace:</strong>
+<code>Eclipse.api.list(namespace?)</code> returns the actual public
+Eclipse method names, without the Eclipse prefix. It does not list ModPE
+globals, constants or internal bindings.
+<code>Eclipse.api.docs(namespace?)</code> returns English Markdown with
+declared unified-registry signatures and the full matching method-name
+index. <code>Eclipse.api.version()</code> returns the API version.</p>
+<pre class="python"><code>for method in Eclipse.api.list("hud"):
+    Eclipse.log(method)</code></pre>
+<p>Camel-case names are the public contract. The existing snake_case
+aliases of the unified registry are also available in all three
+languages.</p>
+<h2 id="9-migration-testing-and-performance">9. Migration, testing and
+performance</h2>
+<ul>
+<li>API 3 standardizes behavior across the supported languages. Test
+older API 2 mods that rely on language-specific return values or
+undocumented behavior. Use true boolean event flags instead of comparing
+strings, and check data object shapes.</li>
+<li>Test both MCPE versions, ARM32 and ARM64. Exercise load, join,
+leave, pause, option changes, key down/up and disabling the mod.</li>
+<li>Avoid blocking loops, repeated file/HTTP operations and large data
+conversions during each tick. Update informational HUDs every 4–10 ticks
+when appropriate. Cache data and use event-driven work.</li>
+<li>Use the safe mode and diagnostic log to isolate game compatibility
+issues. Include the MCPE version, ABI, launcher build and reproduction
+steps in reports.</li>
+<li>Scripts must respect normal multiplayer and integrity restrictions.
+Do not distribute third-party APKs, libraries or assets without
+permission.</li>
+</ul>
+<h2 id="10-troubleshooting">10. Troubleshooting</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The mod does not appear</td>
+<td>Check the file extension, UTF-8 encoding and bundle manifest
+paths.</td>
+</tr>
+<tr class="even">
+<td>The mod appears but does nothing</td>
+<td>Enable it, verify its declared API and MCPE version, and check the
+diagnostic log.</td>
+</tr>
+<tr class="odd">
+<td>The HUD is invisible</td>
+<td>Join a world, check the screen filter, position, color alpha, and
+whether the option controlling visibility is enabled.</td>
+</tr>
+<tr class="even">
+<td>A callback never runs</td>
+<td>Register it at load time and use the exact case of the documented
+event name.</td>
+</tr>
+<tr class="odd">
+<td>A preference resets</td>
+<td>Preserve the option key and write persistent choices only when
+changed.</td>
+</tr>
+<tr class="even">
+<td>A method works offline but not online</td>
+<td>Multiplayer permissions may restrict the operation. Do not attempt
+to bypass them.</td>
+</tr>
+<tr class="odd">
+<td>An example fails in one language</td>
+<td>Check syntax support and the differences in array indexing, booleans
+and object access.</td>
+</tr>
+</tbody>
+</table>
+<p>Test third-party mods in a local test world before distributing them.
+The examples describe public API usage, not launcher implementation.</p>
+<footer> ECLIPSE API 3 <span> · </span><a href="README.md">View Markdown</a><span> · </span><a href="https://github.com/m4theuswtfkkj/eclipse-api-docs">Documentation repository</a></footer></main>
+<aside class="toc"><p class="nav-title">On this page</p><nav><a href="#before-you-begin">Before you begin</a><a href="#1-language-compatibility">1. Language compatibility</a><a href="#2-your-first-mod">2. Your first mod</a><a href="#3-metadata-and-packaging">3. Metadata and packaging</a><a href="#4-lifecycle-and-events">4. Lifecycle and events</a><a href="#5-hud-and-rendering">5. HUD and rendering</a><a href="#6-reading-game-state-and-configuring-mods">6. Reading game state
+and configuring mods</a><a href="#7-commands-shortcuts-and-timers">7. Commands, shortcuts and
+timers</a><a href="#8-specialized-namespaces-and-examples">8. Specialized namespaces
+and examples</a><a href="#9-migration-testing-and-performance">9. Migration, testing and
+performance</a><a href="#10-troubleshooting">10. Troubleshooting</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-label"><form method="dialog" class="search-top"><label id="search-label" for="search-input">Search documentation</label><button class="icon-button" aria-label="Close search">×</button></form><input type="search" id="search-input" placeholder="Search methods, namespaces, guides…" autocomplete="off"><div id="results" aria-live="polite"></div></dialog>
+</body></html>

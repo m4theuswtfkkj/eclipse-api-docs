@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Eclipse Launcher scripting API 3 documentation for Lua, Python and JavaScript.">
+<title>ModPE compatibility · Eclipse API Docs</title><link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><script src="assets/site.js" defer></script></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><button id="menu" class="icon-button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<a class="brand" href="index.html"><span class="eclipse-logo" aria-hidden="true"></span><span>Eclipse <b>API Docs</b></span></a>
+<span class="version">API 3</span><button class="search-open" id="open-search" aria-label="Search documentation"><span>⌕</span> Search documentation <kbd>Ctrl K</kbd></button>
+<button class="icon-button" id="theme" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+<a class="repo" href="https://github.com/m4theuswtfkkj/eclipse-api-docs">GitHub ↗</a></header>
+<div class="layout"><aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+<p class="nav-title">Documentation</p><nav><a href="index.html">Developer guide</a><a href="examples.html">Worked examples</a><a href="advanced.html">Advanced concepts</a><a href="api-reference.html">API reference</a><a href="modpe.html" aria-current="page">ModPE compatibility</a></nav><details ><summary>API namespaces <span>58</span></summary><nav class="namespaces"><a href="api-reference.html#block">Block</a><a href="api-reference.html#eclipse">Eclipse</a><a href="api-reference.html#eclipseanim">Eclipse.anim</a><a href="api-reference.html#eclipseapi">Eclipse.api</a><a href="api-reference.html#eclipseaudio">Eclipse.audio</a><a href="api-reference.html#eclipsebus">Eclipse.bus</a><a href="api-reference.html#eclipsecamera">Eclipse.camera</a><a href="api-reference.html#eclipsechat">Eclipse.chat</a><a href="api-reference.html#eclipsecinema">Eclipse.cinema</a><a href="api-reference.html#eclipsecolor">Eclipse.color</a><a href="api-reference.html#eclipsecommands">Eclipse.commands</a><a href="api-reference.html#eclipsecrosshair">Eclipse.crosshair</a><a href="api-reference.html#eclipsecustomentity">Eclipse.customEntity</a><a href="api-reference.html#eclipsedebug">Eclipse.debug</a><a href="api-reference.html#eclipsedevice">Eclipse.device</a><a href="api-reference.html#eclipseentity">Eclipse.entity</a><a href="api-reference.html#eclipseevents">Eclipse.events</a><a href="api-reference.html#eclipsegame">Eclipse.game</a><a href="api-reference.html#eclipsehand">Eclipse.hand</a><a href="api-reference.html#eclipsehttp">Eclipse.http</a><a href="api-reference.html#eclipsehud">Eclipse.hud</a><a href="api-reference.html#eclipseinfo">Eclipse.info</a><a href="api-reference.html#eclipseinventory">Eclipse.inventory</a><a href="api-reference.html#eclipsemath">Eclipse.math</a><a href="api-reference.html#eclipsemobs">Eclipse.mobs</a><a href="api-reference.html#eclipsemodel">Eclipse.model</a><a href="api-reference.html#eclipsenet">Eclipse.net</a><a href="api-reference.html#eclipseoptions">Eclipse.options</a><a href="api-reference.html#eclipsepackets">Eclipse.packets</a><a href="api-reference.html#eclipseparticles">Eclipse.particles</a><a href="api-reference.html#eclipseplayer">Eclipse.player</a><a href="api-reference.html#eclipseraycast">Eclipse.raycast</a><a href="api-reference.html#eclipseregistry">Eclipse.registry</a><a href="api-reference.html#eclipserender">Eclipse.render</a><a href="api-reference.html#eclipserender3d">Eclipse.render3d</a><a href="api-reference.html#eclipsescreen">Eclipse.screen</a><a href="api-reference.html#eclipsesettings">Eclipse.settings</a><a href="api-reference.html#eclipseshader">Eclipse.shader</a><a href="api-reference.html#eclipsesky">Eclipse.sky</a><a href="api-reference.html#eclipsestorage">Eclipse.storage</a><a href="api-reference.html#eclipsetexture">Eclipse.texture</a><a href="api-reference.html#eclipsetime">Eclipse.time</a><a href="api-reference.html#eclipsetimer">Eclipse.timer</a><a href="api-reference.html#eclipsetouch">Eclipse.touch</a><a href="api-reference.html#eclipsetouchcircle">Eclipse.touchCircle</a><a href="api-reference.html#eclipseui">Eclipse.ui</a><a href="api-reference.html#eclipseuianim">Eclipse.uiAnim</a><a href="api-reference.html#eclipsevec3">Eclipse.vec3</a><a href="api-reference.html#eclipsewaypoints">Eclipse.waypoints</a><a href="api-reference.html#eclipseworld">Eclipse.world</a><a href="api-reference.html#entity">Entity</a><a href="api-reference.html#globals">Globals</a><a href="api-reference.html#item">Item</a><a href="api-reference.html#level">Level</a><a href="api-reference.html#modpe">ModPE</a><a href="api-reference.html#player">Player</a><a href="api-reference.html#server">Server</a><a href="api-reference.html#modpe-constants">ModPE constants</a></nav></details>
+</aside><main id="content" tabindex="-1"><div class="breadcrumbs">Documentation <span>/</span> ModPE compatibility</div>
+<h1 id="modpe-compatibility-in-eclipse">ModPE compatibility in
+Eclipse</h1>
+<p>API 3 exposes the same public ModPE/BlockLauncher compatibility
+bindings in Lua, JavaScript and Python. This is not a complete
+implementation of BlockLauncher or the modern Minecraft Bedrock Script
+API. Its <a href="api-reference.html">shared reference</a> identifies the
+implemented bindings.</p>
+<h2 id="legacy-globals">Legacy globals</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Global</th>
+<th>Representative methods</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ModPE</code></td>
+<td><code>getMinecraftVersion()</code>,
+<code>showTipMessage(text)</code>, <code>saveData(key,value)</code>,
+<code>readData(key)</code>, <code>removeData(key)</code></td>
+</tr>
+<tr class="even">
+<td><code>Player</code></td>
+<td><code>getX/Y/Z()</code>, <code>getEntity()</code>,
+<code>getHealth()</code>, <code>getCarriedItem()</code>,
+<code>getSelectedSlotId()</code></td>
+</tr>
+<tr class="odd">
+<td><code>Level</code></td>
+<td><code>getTile(x,y,z)</code>, <code>getData(x,y,z)</code>,
+<code>getTime()</code>, <code>getGameMode()</code></td>
+</tr>
+<tr class="even">
+<td><code>Entity</code></td>
+<td><code>getX/Y/Z(entityId)</code>, <code>getHealth(entityId)</code>,
+<code>getEntityTypeId(entityId)</code>, <code>getAll()</code></td>
+</tr>
+<tr class="odd">
+<td><code>Item</code></td>
+<td><code>getName(id,damage,...)</code>, <code>getMaxDamage(id)</code>,
+<code>getMaxStackSize(id)</code></td>
+</tr>
+<tr class="even">
+<td><code>Block</code></td>
+<td>Legacy block data, properties and definition helpers.</td>
+</tr>
+<tr class="odd">
+<td><code>Server</code></td>
+<td>Available connection/player queries.</td>
+</tr>
+<tr class="even">
+<td>Global helpers</td>
+<td><code>clientMessage(text)</code>, <code>getTile(x,y,z)</code>,
+<code>setTile(x,y,z,id,data)</code>, <code>getPlayerX/Y/Z()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Some bindings are compatibility stubs, not full original
+implementations. For example <code>preventDefault()</code>,
+<code>ModPE.dumpVtable()</code>, <code>ModPE.overrideTexture()</code>
+and <code>Server.joinServer()</code> are no-ops. Legacy item/block
+registration can store compatibility metadata without creating a new
+native item/block class. Android-specific UI code is not portable across
+languages. Prefer the modern Eclipse namespace.</p>
+<h2 id="choosing-a-migration-approach">Choosing a migration
+approach</h2>
+<p>For a new mod, prefer the modern Eclipse API. If you are porting an
+existing script, keep legacy names for supported queries until the mod
+runs, then replace them gradually. For example, the local X coordinate
+can be read using <code>Player.getX()</code> or
+<code>Eclipse.player.getX()</code>; both are simple public queries. Do
+not assume that a legacy API can create custom native content or cancel
+game events merely because the method name is recognized.</p>
+<h2 id="legacy-callbacks">Legacy callbacks</h2>
+<p>The following aliases are recognized in all three languages. The
+first defined alias in a row is used. Global callbacks and modern event
+listeners can both run; avoid registering the same logic twice.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Event</th>
+<th>Global aliases</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>load</td>
+<td>onLoad, on_load</td>
+</tr>
+<tr class="even">
+<td>tick</td>
+<td>modTick, onTick, on_tick</td>
+</tr>
+<tr class="odd">
+<td>worldJoin</td>
+<td>newLevel, onWorldJoin, on_world_join</td>
+</tr>
+<tr class="even">
+<td>worldLeave</td>
+<td>leaveGame, onWorldLeave, on_world_leave</td>
+</tr>
+<tr class="odd">
+<td>attack</td>
+<td>attackHook, onAttack, on_attack</td>
+</tr>
+<tr class="even">
+<td>destroyBlock</td>
+<td>destroyBlock, onDestroyBlock, on_destroy_block</td>
+</tr>
+<tr class="odd">
+<td>startDestroyBlock</td>
+<td>startDestroyBlock, onStartDestroyBlock, on_start_destroy_block</td>
+</tr>
+<tr class="even">
+<td>screenChange</td>
+<td>onScreenChange, screenChangeHook, on_screen_change</td>
+</tr>
+<tr class="odd">
+<td>chat</td>
+<td>chatHook, onChat, on_chat</td>
+</tr>
+<tr class="even">
+<td>useItem</td>
+<td>useItem, onUseItem, on_use_item</td>
+</tr>
+<tr class="odd">
+<td>entityHurt</td>
+<td>entityHurtHook, onEntityHurt, on_entity_hurt</td>
+</tr>
+<tr class="even">
+<td>death</td>
+<td>deathHook, onDeath, on_death</td>
+</tr>
+<tr class="odd">
+<td>local command</td>
+<td>procCmd, proc_cmd</td>
+</tr>
+</tbody>
+</table>
+<p>The tick counter is passed even to legacy tick callbacks. The <a href="index.html#4-lifecycle-and-events">developer guide</a> lists event
+argument order. Legacy callbacks are queued notifications; returning
+false does not cancel an already-processed action. A command callback
+receives the raw command text without the leading dot.</p>
+<h3 id="javascript">JavaScript</h3>
+<pre class="js"><code>// @name ModPE World Info
+// @minApi 3
+// @versions 0.14.3, 0.15.10
+function newLevel() {
+    clientMessage("MCPE " + ModPE.getMinecraftVersion());
+}
+function modTick(tick) {
+    if (tick % 20 !== 0 || !Eclipse.player.inWorld()) return;
+    Eclipse.hud.text("legacy_x", "X: " + Math.floor(Player.getX()), 0.04, 0.32);
+}
+function leaveGame() {
+    Eclipse.render.remove("legacy_x");
+}</code></pre>
+<h3 id="lua">Lua</h3>
+<pre class="lua"><code>function newLevel()
+    clientMessage("MCPE " .. ModPE.getMinecraftVersion())
+end
+function modTick(tick)
+    if tick % 20 ~= 0 or not Eclipse.player.inWorld() then return end
+    Eclipse.hud.text("legacy_x", "X: " .. math.floor(Player.getX()), 0.04, 0.32)
+end
+function leaveGame()
+    Eclipse.render.remove("legacy_x")
+end</code></pre>
+<h3 id="python">Python</h3>
+<pre class="python"><code>def newLevel():
+    clientMessage("MCPE " + ModPE.getMinecraftVersion())
+
+def modTick(tick):
+    if tick % 20 != 0 or not Eclipse.player.inWorld():
+        return
+    Eclipse.hud.text("legacy_x", "X: " + str(math.floor(Player.getX())), 0.04, 0.32)
+
+def leaveGame():
+    Eclipse.render.remove("legacy_x")</code></pre>
+<h2 id="constants-and-migration">Constants and migration</h2>
+<p>The public legacy constant tables provide identifiers for old MCPE
+entity IDs, effects, block faces, particles, items and enchantments.
+Access them as <code>BlockFace.UP</code>, <code>EntityType.ZOMBIE</code>
+or <code>Eclipse.constants.BlockFace.UP</code> in all three languages.
+Do not use modern Bedrock IDs interchangeably. See the <a href="api-reference.html#modpe-constants">constant tables</a>.</p>
+<p>When migrating a script:</p>
+<ol type="1">
+<li>Preserve game-independent logic and replace Android UI code with
+<code>Eclipse.hud</code>, <code>Eclipse.render</code> and
+<code>Eclipse.ui</code>.</li>
+<li>Prefer <code>Eclipse.events.on</code>,
+<code>Eclipse.commands</code>, <code>Eclipse.options</code> and
+<code>Eclipse.storage</code> for callbacks, commands, settings and
+data.</li>
+<li>Test actual game compatibility on both game versions and
+architectures. Read-only/visual multiplayer policy applies regardless of
+language.</li>
+<li>Do not modify or repackage Minecraft to import a mod.</li>
+</ol>
+<footer> ECLIPSE API 3 <span> · </span><a href="modpe.md">View Markdown</a><span> · </span><a href="https://github.com/m4theuswtfkkj/eclipse-api-docs">Documentation repository</a></footer></main>
+<aside class="toc"><p class="nav-title">On this page</p><nav><a href="#legacy-globals">Legacy globals</a><a href="#choosing-a-migration-approach">Choosing a migration
+approach</a><a href="#legacy-callbacks">Legacy callbacks</a><a href="#constants-and-migration">Constants and migration</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-label"><form method="dialog" class="search-top"><label id="search-label" for="search-input">Search documentation</label><button class="icon-button" aria-label="Close search">×</button></form><input type="search" id="search-input" placeholder="Search methods, namespaces, guides…" autocomplete="off"><div id="results" aria-live="polite"></div></dialog>
+</body></html>

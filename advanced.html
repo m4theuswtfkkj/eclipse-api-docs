@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Eclipse Launcher scripting API 3 documentation for Lua, Python and JavaScript.">
+<title>Advanced concepts · Eclipse API Docs</title><link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><script src="assets/site.js" defer></script></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><button id="menu" class="icon-button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<a class="brand" href="index.html"><span class="eclipse-logo" aria-hidden="true"></span><span>Eclipse <b>API Docs</b></span></a>
+<span class="version">API 3</span><button class="search-open" id="open-search" aria-label="Search documentation"><span>⌕</span> Search documentation <kbd>Ctrl K</kbd></button>
+<button class="icon-button" id="theme" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+<a class="repo" href="https://github.com/m4theuswtfkkj/eclipse-api-docs">GitHub ↗</a></header>
+<div class="layout"><aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+<p class="nav-title">Documentation</p><nav><a href="index.html">Developer guide</a><a href="examples.html">Worked examples</a><a href="advanced.html" aria-current="page">Advanced concepts</a><a href="api-reference.html">API reference</a><a href="modpe.html">ModPE compatibility</a></nav><details ><summary>API namespaces <span>58</span></summary><nav class="namespaces"><a href="api-reference.html#block">Block</a><a href="api-reference.html#eclipse">Eclipse</a><a href="api-reference.html#eclipseanim">Eclipse.anim</a><a href="api-reference.html#eclipseapi">Eclipse.api</a><a href="api-reference.html#eclipseaudio">Eclipse.audio</a><a href="api-reference.html#eclipsebus">Eclipse.bus</a><a href="api-reference.html#eclipsecamera">Eclipse.camera</a><a href="api-reference.html#eclipsechat">Eclipse.chat</a><a href="api-reference.html#eclipsecinema">Eclipse.cinema</a><a href="api-reference.html#eclipsecolor">Eclipse.color</a><a href="api-reference.html#eclipsecommands">Eclipse.commands</a><a href="api-reference.html#eclipsecrosshair">Eclipse.crosshair</a><a href="api-reference.html#eclipsecustomentity">Eclipse.customEntity</a><a href="api-reference.html#eclipsedebug">Eclipse.debug</a><a href="api-reference.html#eclipsedevice">Eclipse.device</a><a href="api-reference.html#eclipseentity">Eclipse.entity</a><a href="api-reference.html#eclipseevents">Eclipse.events</a><a href="api-reference.html#eclipsegame">Eclipse.game</a><a href="api-reference.html#eclipsehand">Eclipse.hand</a><a href="api-reference.html#eclipsehttp">Eclipse.http</a><a href="api-reference.html#eclipsehud">Eclipse.hud</a><a href="api-reference.html#eclipseinfo">Eclipse.info</a><a href="api-reference.html#eclipseinventory">Eclipse.inventory</a><a href="api-reference.html#eclipsemath">Eclipse.math</a><a href="api-reference.html#eclipsemobs">Eclipse.mobs</a><a href="api-reference.html#eclipsemodel">Eclipse.model</a><a href="api-reference.html#eclipsenet">Eclipse.net</a><a href="api-reference.html#eclipseoptions">Eclipse.options</a><a href="api-reference.html#eclipsepackets">Eclipse.packets</a><a href="api-reference.html#eclipseparticles">Eclipse.particles</a><a href="api-reference.html#eclipseplayer">Eclipse.player</a><a href="api-reference.html#eclipseraycast">Eclipse.raycast</a><a href="api-reference.html#eclipseregistry">Eclipse.registry</a><a href="api-reference.html#eclipserender">Eclipse.render</a><a href="api-reference.html#eclipserender3d">Eclipse.render3d</a><a href="api-reference.html#eclipsescreen">Eclipse.screen</a><a href="api-reference.html#eclipsesettings">Eclipse.settings</a><a href="api-reference.html#eclipseshader">Eclipse.shader</a><a href="api-reference.html#eclipsesky">Eclipse.sky</a><a href="api-reference.html#eclipsestorage">Eclipse.storage</a><a href="api-reference.html#eclipsetexture">Eclipse.texture</a><a href="api-reference.html#eclipsetime">Eclipse.time</a><a href="api-reference.html#eclipsetimer">Eclipse.timer</a><a href="api-reference.html#eclipsetouch">Eclipse.touch</a><a href="api-reference.html#eclipsetouchcircle">Eclipse.touchCircle</a><a href="api-reference.html#eclipseui">Eclipse.ui</a><a href="api-reference.html#eclipseuianim">Eclipse.uiAnim</a><a href="api-reference.html#eclipsevec3">Eclipse.vec3</a><a href="api-reference.html#eclipsewaypoints">Eclipse.waypoints</a><a href="api-reference.html#eclipseworld">Eclipse.world</a><a href="api-reference.html#entity">Entity</a><a href="api-reference.html#globals">Globals</a><a href="api-reference.html#item">Item</a><a href="api-reference.html#level">Level</a><a href="api-reference.html#modpe">ModPE</a><a href="api-reference.html#player">Player</a><a href="api-reference.html#server">Server</a><a href="api-reference.html#modpe-constants">ModPE constants</a></nav></details>
+</aside><main id="content" tabindex="-1"><div class="breadcrumbs">Documentation <span>/</span> Advanced concepts</div>
+<h1 id="advanced-api-concepts">Advanced API concepts</h1>
+<p>This chapter complements the <a href="api-reference.html">API
+reference</a>. All examples are independent mod scripts; they do not
+require any private launcher code.</p>
+<h2 id="data-objects-and-optional-parameters">Data objects and optional
+parameters</h2>
+<p>Use a language's ordinary object or dictionary type for named fields
+and an array or list for ordered entries. A Lua table with consecutive
+numeric indices is an array; a table with named keys is an object. An
+empty table is treated as an object, not an empty array.</p>
+<p>When a method accepts both an options object and positional
+parameters, prefer the object for clarity. Omit trailing optional
+parameters rather than passing an arbitrary placeholder. Read the
+method's description before assuming an omitted argument uses the same
+default as another method.</p>
+<h2 id="rendering-and-interactive-widgets">Rendering and interactive
+widgets</h2>
+<p>Give resources unique IDs, especially widgets and textures. Reusing
+an ID can update an existing resource rather than creating another. Use
+screen coordinates from 0 to 1, where the origin is at the top left.
+Small fractional widths and heights make widgets responsive to
+resolution.</p>
+<p>A rendering layer controls draw order; it does not grant input focus.
+A touch widget receives its interactions through widget events. For
+example, the following mod creates a button to show a local tip and
+removes the widget when leaving the world.</p>
+<h3 id="lua">Lua</h3>
+<pre class="lua"><code>local id = "example.notice"
+
+Eclipse.events.on("worldJoin", function()
+    Eclipse.touch.addButton(id, "Info", 0.75, 0.30, 0.15, 0.08,
+        {bgColor = "#CC1E293B", textColor = "#FFFFFFFF"})
+end)
+Eclipse.events.on("widgetTap", function(widgetId)
+    if widgetId == id then Eclipse.ui.showTip("Hello from your mod!") end
+end)
+local function cleanup()
+    Eclipse.touch.remove(id)
+end
+Eclipse.events.on("worldLeave", cleanup)
+Eclipse.events.on("unload", cleanup)</code></pre>
+<h3 id="javascript-es6">JavaScript (ES6)</h3>
+<pre class="js"><code>const widget = "example.notice";
+Eclipse.events.on("worldJoin", () =&gt; {
+    Eclipse.touch.addButton(widget, "Info", 0.75, 0.30, 0.15, 0.08,
+        {bgColor: "#CC1E293B", textColor: "#FFFFFFFF"});
+});
+Eclipse.events.on("widgetTap", id =&gt; {
+    if (id === widget) Eclipse.ui.showTip("Hello from your mod!");
+});
+const cleanup = () =&gt; Eclipse.touch.remove(widget);
+Eclipse.events.on("worldLeave", cleanup);
+Eclipse.events.on("unload", cleanup);</code></pre>
+<h3 id="python">Python</h3>
+<pre class="python"><code>widget = "example.notice"
+
+def create_button():
+    Eclipse.touch.addButton(widget, "Info", 0.75, 0.30, 0.15, 0.08,
+        {"bgColor": "#CC1E293B", "textColor": "#FFFFFFFF"})
+
+def on_tap(widget_id):
+    if widget_id == widget:
+        Eclipse.ui.showTip("Hello from your mod!")
+
+def cleanup():
+    Eclipse.touch.remove(widget)
+
+Eclipse.events.on("worldJoin", create_button)
+Eclipse.events.on("widgetTap", on_tap)
+Eclipse.events.on("worldLeave", cleanup)
+Eclipse.events.on("unload", cleanup)</code></pre>
+<h2 id="custom-content-and-recipes">Custom content and recipes</h2>
+<p>The custom content API is based on existing game items, blocks and
+mobs. It is not the modern Bedrock behavior-pack system. Definitions are
+registered during the script lifecycle; check the boolean return value
+and give each definition a stable, unique string ID.</p>
+<ul>
+<li>An item definition uses a base item ID and optional auxiliary data.
+Optional effect and heal fields configure its supported local
+behavior.</li>
+<li>A block definition uses a base block ID and data. Glow and label
+fields customize its presentation. Tracked custom blocks are not new
+native block classes.</li>
+<li>An entity definition uses an existing mob type as its base,
+optionally with scale, name, health, model animation and other supported
+properties.</li>
+<li>Recipes identify existing item IDs, a result stack, and a list of
+ingredient objects. Each ingredient accepts id, count and aux; an aux
+value of -1 matches any variant. Register recipes before querying or
+invoking them in an authorized local world.</li>
+</ul>
+<p>For example, register a small local test recipe for converting two
+planks into four sticks. The example uses numeric legacy item IDs.</p>
+<h3 id="lua-1">Lua</h3>
+<pre class="lua"><code>local registered = Eclipse.registry.addRecipe(
+    "example.sticks", 280, 4, 0, {{id=5, count=2, aux=0}})</code></pre>
+<h3 id="javascript-es6-1">JavaScript (ES6)</h3>
+<pre class="js"><code>const registered = Eclipse.registry.addRecipe(
+    "example.sticks", 280, 4, 0, [{id: 5, count: 2, aux: 0}]);</code></pre>
+<h3 id="python-1">Python</h3>
+<pre class="python"><code>registered = Eclipse.registry.addRecipe(
+    "example.sticks", 280, 4, 0, [{"id": 5, "count": 2, "aux": 0}])</code></pre>
+<p>The returned boolean indicates registration, not whether the player
+currently has the ingredients. Check canCraft separately. The numeric
+IDs refer to legacy MCPE items, not modern Bedrock string
+identifiers.</p>
+<h2 id="asynchronous-communication">Asynchronous communication</h2>
+<p>HTTP operations return immediately. Subscribe to httpResponse and
+httpError before requesting a resource, use distinct request IDs, and
+inspect the status or error information before using the returned body.
+Only make requests allowed by the launcher; never include player secrets
+or other private information in requests.</p>
+<p>Custom packet methods are advanced, runtime-restricted communication
+tools. A matching server or test peer must support the same protocol.
+Register custom IDs, check permission and success, release registrations
+on unload, and do not interfere with normal game traffic. The packet
+reader and writer support bytes, booleans, 16-bit and 32-bit integers,
+floats and strings. Multi-byte numerical values use big-endian order;
+short reads can return fallback values, so check remaining before
+reading.</p>
+<p>For messaging between local mods, prefer Eclipse.bus. Use namespaced
+channels and exchange text data. Avoid frequent per-tick network or bus
+traffic.</p>
+<h2 id="compatibility-and-cleanup">Compatibility and cleanup</h2>
+<p>A return value of true frequently means that a request was accepted,
+not that the native game operation has completed. A fixed value or
+recorded metadata in the legacy API is not proof of actual game state.
+Prefer modern read methods if available and verify native results on the
+target version.</p>
+<p>Some global reset operations affect other mods. Remove your own
+drawing, widget or registration by ID whenever possible. Restore game
+preferences only if your script changed them, and avoid overriding
+another mod's configuration. Use small particle counts and moderate
+animation refresh rates; disable expensive effects on low-performance
+devices.</p>
+<p>Back to the <a href="index.html">developer guide</a> or <a href="api-reference.html">API reference</a>.</p>
+<footer> ECLIPSE API 3 <span> · </span><a href="advanced.md">View Markdown</a><span> · </span><a href="https://github.com/m4theuswtfkkj/eclipse-api-docs">Documentation repository</a></footer></main>
+<aside class="toc"><p class="nav-title">On this page</p><nav><a href="#data-objects-and-optional-parameters">Data objects and optional
+parameters</a><a href="#rendering-and-interactive-widgets">Rendering and interactive
+widgets</a><a href="#custom-content-and-recipes">Custom content and recipes</a><a href="#asynchronous-communication">Asynchronous communication</a><a href="#compatibility-and-cleanup">Compatibility and cleanup</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-label"><form method="dialog" class="search-top"><label id="search-label" for="search-input">Search documentation</label><button class="icon-button" aria-label="Close search">×</button></form><input type="search" id="search-input" placeholder="Search methods, namespaces, guides…" autocomplete="off"><div id="results" aria-live="polite"></div></dialog>
+</body></html>

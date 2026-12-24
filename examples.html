@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Eclipse Launcher scripting API 3 documentation for Lua, Python and JavaScript.">
+<title>Worked examples · Eclipse API Docs</title><link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><script src="assets/site.js" defer></script></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><button id="menu" class="icon-button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<a class="brand" href="index.html"><span class="eclipse-logo" aria-hidden="true"></span><span>Eclipse <b>API Docs</b></span></a>
+<span class="version">API 3</span><button class="search-open" id="open-search" aria-label="Search documentation"><span>⌕</span> Search documentation <kbd>Ctrl K</kbd></button>
+<button class="icon-button" id="theme" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+<a class="repo" href="https://github.com/m4theuswtfkkj/eclipse-api-docs">GitHub ↗</a></header>
+<div class="layout"><aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+<p class="nav-title">Documentation</p><nav><a href="index.html">Developer guide</a><a href="examples.html" aria-current="page">Worked examples</a><a href="advanced.html">Advanced concepts</a><a href="api-reference.html">API reference</a><a href="modpe.html">ModPE compatibility</a></nav><details ><summary>API namespaces <span>58</span></summary><nav class="namespaces"><a href="api-reference.html#block">Block</a><a href="api-reference.html#eclipse">Eclipse</a><a href="api-reference.html#eclipseanim">Eclipse.anim</a><a href="api-reference.html#eclipseapi">Eclipse.api</a><a href="api-reference.html#eclipseaudio">Eclipse.audio</a><a href="api-reference.html#eclipsebus">Eclipse.bus</a><a href="api-reference.html#eclipsecamera">Eclipse.camera</a><a href="api-reference.html#eclipsechat">Eclipse.chat</a><a href="api-reference.html#eclipsecinema">Eclipse.cinema</a><a href="api-reference.html#eclipsecolor">Eclipse.color</a><a href="api-reference.html#eclipsecommands">Eclipse.commands</a><a href="api-reference.html#eclipsecrosshair">Eclipse.crosshair</a><a href="api-reference.html#eclipsecustomentity">Eclipse.customEntity</a><a href="api-reference.html#eclipsedebug">Eclipse.debug</a><a href="api-reference.html#eclipsedevice">Eclipse.device</a><a href="api-reference.html#eclipseentity">Eclipse.entity</a><a href="api-reference.html#eclipseevents">Eclipse.events</a><a href="api-reference.html#eclipsegame">Eclipse.game</a><a href="api-reference.html#eclipsehand">Eclipse.hand</a><a href="api-reference.html#eclipsehttp">Eclipse.http</a><a href="api-reference.html#eclipsehud">Eclipse.hud</a><a href="api-reference.html#eclipseinfo">Eclipse.info</a><a href="api-reference.html#eclipseinventory">Eclipse.inventory</a><a href="api-reference.html#eclipsemath">Eclipse.math</a><a href="api-reference.html#eclipsemobs">Eclipse.mobs</a><a href="api-reference.html#eclipsemodel">Eclipse.model</a><a href="api-reference.html#eclipsenet">Eclipse.net</a><a href="api-reference.html#eclipseoptions">Eclipse.options</a><a href="api-reference.html#eclipsepackets">Eclipse.packets</a><a href="api-reference.html#eclipseparticles">Eclipse.particles</a><a href="api-reference.html#eclipseplayer">Eclipse.player</a><a href="api-reference.html#eclipseraycast">Eclipse.raycast</a><a href="api-reference.html#eclipseregistry">Eclipse.registry</a><a href="api-reference.html#eclipserender">Eclipse.render</a><a href="api-reference.html#eclipserender3d">Eclipse.render3d</a><a href="api-reference.html#eclipsescreen">Eclipse.screen</a><a href="api-reference.html#eclipsesettings">Eclipse.settings</a><a href="api-reference.html#eclipseshader">Eclipse.shader</a><a href="api-reference.html#eclipsesky">Eclipse.sky</a><a href="api-reference.html#eclipsestorage">Eclipse.storage</a><a href="api-reference.html#eclipsetexture">Eclipse.texture</a><a href="api-reference.html#eclipsetime">Eclipse.time</a><a href="api-reference.html#eclipsetimer">Eclipse.timer</a><a href="api-reference.html#eclipsetouch">Eclipse.touch</a><a href="api-reference.html#eclipsetouchcircle">Eclipse.touchCircle</a><a href="api-reference.html#eclipseui">Eclipse.ui</a><a href="api-reference.html#eclipseuianim">Eclipse.uiAnim</a><a href="api-reference.html#eclipsevec3">Eclipse.vec3</a><a href="api-reference.html#eclipsewaypoints">Eclipse.waypoints</a><a href="api-reference.html#eclipseworld">Eclipse.world</a><a href="api-reference.html#entity">Entity</a><a href="api-reference.html#globals">Globals</a><a href="api-reference.html#item">Item</a><a href="api-reference.html#level">Level</a><a href="api-reference.html#modpe">ModPE</a><a href="api-reference.html#player">Player</a><a href="api-reference.html#server">Server</a><a href="api-reference.html#modpe-constants">ModPE constants</a></nav></details>
+</aside><main id="content" tabindex="-1"><div class="breadcrumbs">Documentation <span>/</span> Worked examples</div>
+<h1 id="worked-examples">Worked examples</h1>
+<p>These examples are standalone, original demonstration mods. They use
+public API calls only: no launcher source code or third-party code is
+necessary.</p>
+<h2 id="1-run-an-example">1. Run an example</h2>
+<ol type="1">
+<li>Choose one language and create a UTF-8 text file with its extension:
+<code>.lua</code>, <code>.js</code>, or <code>.py</code>.</li>
+<li>Copy the complete script for that language below.</li>
+<li>Import it from <strong>Mods</strong>, enable it, and join a local
+world.</li>
+<li>Open the mod's configuration to change the label or visibility.</li>
+<li>Set a shortcut in <strong>Keys</strong>, or enter the example's dot
+command in chat.</li>
+</ol>
+<h2 id="2-build-an-fps-hud">2. Build an FPS HUD</h2>
+<p>This mod reads measured FPS and displays it on screen. It uses a
+persistent visibility preference and a separate user-editable option. A
+shortcut or command toggles the visibility preference; the Show HUD
+setting can independently prevent drawing.</p>
+<h3 id="how-the-example-works">How the example works</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Public API</th>
+<th>Why it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Read a saved preference</td>
+<td><code>Eclipse.storage.get</code></td>
+<td>Restore the user's last visibility choice; default to visible.</td>
+</tr>
+<tr class="even">
+<td>Observe ticks</td>
+<td><code>Eclipse.events.on("tick", callback)</code></td>
+<td>Refresh the counter every five ticks, rather than on every rendered
+frame.</td>
+</tr>
+<tr class="odd">
+<td>Check the world and preferences</td>
+<td><code>Eclipse.player.inWorld</code>,
+<code>Eclipse.getOptionBool</code></td>
+<td>Do not draw in menus or when the option is disabled.</td>
+</tr>
+<tr class="even">
+<td>Read and display FPS</td>
+<td><code>Eclipse.getFps</code>, <code>Eclipse.hud.text</code></td>
+<td>Display a rounded-down value at a normalized position. The stable ID
+updates the same element.</td>
+</tr>
+<tr class="odd">
+<td>Handle input</td>
+<td><code>Eclipse.events.on("keybind", callback)</code></td>
+<td>Toggle on key-down only, avoiding a second toggle when the key is
+released.</td>
+</tr>
+<tr class="even">
+<td>Register a command</td>
+<td><code>Eclipse.commands.register</code></td>
+<td>Expose the same toggle through a local chat command.</td>
+</tr>
+<tr class="odd">
+<td>Save a change</td>
+<td><code>Eclipse.storage.set</code></td>
+<td>Persist only when the user changes the preference.</td>
+</tr>
+<tr class="even">
+<td>Clean up</td>
+<td><code>Eclipse.render.remove</code></td>
+<td>Remove the text when hidden, leaving the world, or unloading.</td>
+</tr>
+</tbody>
+</table>
+<p>Enable only one language implementation at a time, since the three
+examples draw at the same screen position.</p>
+<h3 id="lua">Lua</h3>
+<p>Save as <code>fps-hud.lua</code>. Local command:
+<code>.luafps</code>.</p>
+<pre class="lua"><code>-- @name FPS HUD (Lua)
+-- @author Eclipse
+-- @version 1.0
+-- @description HUD, settings, command and keybind example.
+-- @versions 0.14.3, 0.15.10
+-- @minApi 3
+-- @category HUD
+-- @option text|label|Label|FPS
+-- @option boolean|showHud|Show HUD|true
+
+local visible = Eclipse.storage.get("visible", "true") == "true"
+
+local function hide()
+    Eclipse.render.remove("fps")
+end
+
+local function toggle()
+    visible = not visible
+    Eclipse.storage.set("visible", visible and "true" or "false")
+    if not visible then hide() end
+end
+
+Eclipse.events.on("tick", function(tick)
+    if tick % 5 ~= 0 then return end
+    if visible and Eclipse.player.inWorld() and Eclipse.getOptionBool("showHud", true) then
+        Eclipse.hud.text("fps", Eclipse.getOption("label", "FPS") .. ": " .. tostring(math.floor(Eclipse.getFps())), 0.03, 0.2, "#FFFFFFFF", 2)
+    else
+        hide()
+    end
+end)
+
+Eclipse.events.on("keybind", function(phase, code)
+    if phase == "down" then toggle() end
+end)
+
+Eclipse.events.on("worldLeave", hide)
+Eclipse.events.on("unload", hide)
+Eclipse.commands.register("luafps", "Toggle the HUD Lua", function(args, raw)
+    toggle()
+end)</code></pre>
+<h3 id="javascript-es6">JavaScript (ES6)</h3>
+<p>Save as <code>fps-hud.js</code>. Local command:
+<code>.jsfps</code>.</p>
+<pre class="js"><code>// @name FPS HUD (JavaScript)
+// @author Eclipse
+// @version 1.0
+// @description HUD, settings, command and keybind example.
+// @versions 0.14.3, 0.15.10
+// @minApi 3
+// @category HUD
+// @option text|label|Label|FPS
+// @option boolean|showHud|Show HUD|true
+
+let visible = Eclipse.storage.get("visible", "true") === "true";
+const hide = () =&gt; Eclipse.render.remove("fps");
+
+const toggle = () =&gt; {
+    visible = !visible;
+    Eclipse.storage.set("visible", visible ? "true" : "false");
+    if (!visible) hide();
+};
+
+Eclipse.events.on("tick", (tick) =&gt; {
+    if (tick % 5 !== 0) return;
+    if (visible &amp;&amp; Eclipse.player.inWorld() &amp;&amp; Eclipse.getOptionBool("showHud", true)) {
+        const label = Eclipse.getOption("label", "FPS");
+        Eclipse.hud.text("fps", label + ": " + Math.floor(Eclipse.getFps()), 0.03, 0.2, "#FFFFFFFF", 2);
+    } else {
+        hide();
+    }
+});
+
+Eclipse.events.on("keybind", (phase, code) =&gt; {
+    if (phase === "down") toggle();
+});
+Eclipse.events.on("worldLeave", hide);
+Eclipse.events.on("unload", hide);
+Eclipse.commands.register("jsfps", "Toggle the HUD JS", (args, raw) =&gt; toggle());</code></pre>
+<h3 id="python">Python</h3>
+<p>Save as <code>fps-hud.py</code>. Local command:
+<code>.pyfps</code>.</p>
+<pre class="python"><code># @name FPS HUD (Python)
+# @author Eclipse
+# @version 1.0
+# @description HUD, settings, command and keybind example.
+# @versions 0.14.3, 0.15.10
+# @minApi 3
+# @category HUD
+# @option text|label|Label|FPS
+# @option boolean|showHud|Show HUD|true
+
+visible = Eclipse.storage.get("visible", "true") == "true"
+
+def hide():
+    Eclipse.render.remove("fps")
+
+def toggle():
+    global visible
+    visible = not visible
+    if visible:
+        Eclipse.storage.set("visible", "true")
+    else:
+        Eclipse.storage.set("visible", "false")
+        hide()
+
+def on_tick(tick):
+    if tick % 5 != 0:
+        return
+    if visible and Eclipse.player.inWorld() and Eclipse.getOptionBool("showHud", True):
+        label = Eclipse.getOption("label", "FPS")
+        Eclipse.hud.text("fps", label + ": " + str(int(Eclipse.getFps())), 0.03, 0.2, "#FFFFFFFF", 2)
+    else:
+        hide()
+
+def on_key(phase, code):
+    if phase == "down":
+        toggle()
+
+def on_command(args, raw):
+    toggle()
+
+Eclipse.events.on("tick", on_tick)
+Eclipse.events.on("keybind", on_key)
+Eclipse.events.on("worldLeave", hide)
+Eclipse.events.on("unload", hide)
+Eclipse.commands.register("pyfps", "Toggle the HUD Python", on_command)</code></pre>
+<h2 id="3-package-a-mod-bundle">3. Package a mod bundle</h2>
+<p>A bundle is a ZIP archive with a manifest at its root. Put the script
+you selected in the same directory as the manifest. For example, for
+Lua:</p>
+<pre class="text"><code>manifest.json
+fps-hud.lua</code></pre>
+<p>Create a manifest using the public bundle format:</p>
+<pre class="json"><code>{
+  "id": "example_fps_bundle",
+  "name": "Example FPS Bundle",
+  "version": "1.0",
+  "minApiVersion": 3,
+  "mods": [
+    {
+      "id": "example_fps_lua",
+      "name": "FPS HUD",
+      "type": "lua",
+      "script": "fps-hud.lua",
+      "supportedVersions": ["0.14.3", "0.15.10"],
+      "options": [
+        {"key": "label", "title": "Label", "type": "text", "default": "FPS"},
+        {"key": "showHud", "title": "Show HUD", "type": "boolean", "default": "true"}
+      ]
+    }
+  ]
+}</code></pre>
+<p>For a JavaScript or Python bundle, change the script filename and
+type to match the selected language. Use <code>js</code> or
+<code>python</code> as the type. Keep IDs unique for your own published
+mods and stable across subsequent versions.</p>
+<h2 id="4-what-to-try-next">4. What to try next</h2>
+<ul>
+<li>Move the HUD: replace the X and Y parameters with different values
+between zero and one.</li>
+<li>Change its color: try <code>#FF80D8FF</code> for opaque light
+blue.</li>
+<li>Adjust the refresh rate: five ticks is roughly a quarter of a second
+at 20 ticks per second. Increase the interval if you need less frequent
+updates.</li>
+<li>Add a slider for HUD scale using
+<code>Eclipse.settings.addSlider</code>, then read its effective value
+using <code>Eclipse.options.getNumber</code>.</li>
+<li>Test the script in both game versions and verify that its drawing
+disappears after leaving the world or disabling the mod.</li>
+</ul>
+<p>See the <a href="index.html">developer guide</a> and <a href="api-reference.html">API reference</a> for the full public method
+index.</p>
+<footer> ECLIPSE API 3 <span> · </span><a href="examples.md">View Markdown</a><span> · </span><a href="https://github.com/m4theuswtfkkj/eclipse-api-docs">Documentation repository</a></footer></main>
+<aside class="toc"><p class="nav-title">On this page</p><nav><a href="#1-run-an-example">1. Run an example</a><a href="#2-build-an-fps-hud">2. Build an FPS HUD</a><a href="#3-package-a-mod-bundle">3. Package a mod bundle</a><a href="#4-what-to-try-next">4. What to try next</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-label"><form method="dialog" class="search-top"><label id="search-label" for="search-input">Search documentation</label><button class="icon-button" aria-label="Close search">×</button></form><input type="search" id="search-input" placeholder="Search methods, namespaces, guides…" autocomplete="off"><div id="results" aria-live="polite"></div></dialog>
+</body></html>
