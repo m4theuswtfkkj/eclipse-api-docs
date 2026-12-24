@@ -122,7 +122,7 @@ Place metadata in comments within the first 40 lines. Use `//` in JS,
 | `@maxApi` | Maximum API level; 0 means no declared maximum. |
 | `@category` | Mod category (e.g. HUD, Visual, Utility). |
 | `@icon` | Relative icon path in a bundle. |
-| `@option` | Option in `type|key|title|default` format. |
+| `@option` | Option in `type\|key\|title\|default` format. |
 
 Example: `@option boolean|showHud|Show HUD|true`. Keep keys and IDs stable
 across mod updates.
