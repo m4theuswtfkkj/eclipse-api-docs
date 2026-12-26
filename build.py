@@ -17,6 +17,7 @@ PAGES = {
     "advanced.md": ("advanced.html", "Advanced concepts"),
     "api-reference.md": ("api-reference.html", "API reference"),
     "modpe.md": ("modpe.html", "ModPE compatibility"),
+    "mcp.md": ("mcp.html", "MCP for AI assistants"),
 }
 search = []
 fragments = {}

@@ -1,0 +1,10 @@
+# Eclipse API Docs
+
+> Public scripting API 3 for Eclipse Launcher, MCPE 0.14.3 and 0.15.10. Lua, JavaScript (ES6), and Python share the public API.
+
+- [Developer guide](https://m4theuswtfkkj.github.io/eclipse-api-docs/README.md): Setup, lifecycle, events and HUD.
+- [API reference](https://m4theuswtfkkj.github.io/eclipse-api-docs/api-reference.md): Signatures, return values, restrictions and constants.
+- [Worked examples](https://m4theuswtfkkj.github.io/eclipse-api-docs/examples.md): Complete example mods.
+- [Advanced concepts](https://m4theuswtfkkj.github.io/eclipse-api-docs/advanced.md): Rendering, data objects and widgets.
+- [ModPE compatibility](https://m4theuswtfkkj.github.io/eclipse-api-docs/modpe.md): Legacy aliases and migration.
+- [MCP setup](https://m4theuswtfkkj.github.io/eclipse-api-docs/mcp.md): Connect coding assistants to the same public documentation.

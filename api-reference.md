@@ -686,8 +686,8 @@ Read the current game screen and distinguish menus from active gameplay. Use thi
 | Member / signature | Returns | Description |
 |---|---|---|
 | `getCurrent()` | string | Current screen identifier. Avoid assuming every version uses the same set of identifiers. |
-| `isInGame()` | boolean | Indicates that the game HUD is active. |
-| `isMenu()` | boolean | Indicates a menu screen. |
+| `isInGame()` | boolean | Whether a world is loaded; can remain true while chat or inventory is open. Use getCurrent or the hud_only render filter to detect the gameplay HUD. |
+| `isMenu()` | boolean | Whether no world is loaded; not a check for every overlay or menu. |
 | `isOptionsScreen()` | boolean | Indicates the options screen. |
 | `isPauseScreen()` | boolean | Indicates the pause screen. |
 | `isPlayScreen()` | boolean | Indicates the play screen. |

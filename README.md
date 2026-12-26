@@ -1,6 +1,6 @@
 # Eclipse Launcher — Mod Developer Guide
 
-**Launcher 1.0 stable · Script API 3 · Lua, JavaScript (ES6) and Python**
+**Launcher 1.0.1-stable · Script API 3 · Lua, JavaScript (ES6) and Python**
 
 Eclipse provides a shared scripting API and a compatibility layer for
 ModPE/BlockLauncher scripts. This guide targets MCPE 0.14.3 and 0.15.10 on
@@ -10,6 +10,7 @@ ARM32 and the ARM64 compatibility runtime.
 - [ModPE compatibility and migration](modpe.md)
 - [Worked examples in all three languages](examples.md)
 - [Advanced API concepts](advanced.md) — structured definitions, visual effects, touch widgets, packets and compatibility.
+- [MCP for AI coding assistants](https://m4theuswtfkkj.github.io/eclipse-api-docs/mcp.html) — search the same public reference from your editor.
 
 ## Before you begin
 
@@ -181,9 +182,9 @@ legacy callbacks and aliases are documented in [ModPE](modpe.md).
 | `attack` | attacker, target |
 | `destroyBlock`, `startDestroyBlock` | x, y, z, face |
 | `useItem` | x, y, z, itemId, blockId, face, itemData, blockData (some may be 0) |
-| `chat` | typed message |
-| `chatReceived` | two hook-provided strings |
-| `entityHurt` | attacker (possibly 0), victim, damage |
+| `chat` | message submitted by the local player, including a dot command |
+| `chatReceived` | sender, received message (does not execute local commands) |
+| `entityHurt` | attacker (possibly 0), victim, damage, canceled (optional; present for cancelable notifications) |
 | `death` | attacker (possibly 0), victim |
 | `screenChange` | current screen, previous screen |
 | `touch` | action, x, y |
@@ -210,6 +211,15 @@ notifications, not synchronous cancellation hooks. Returning false or calling
 legacy `preventDefault()` does not cancel an action that already occurred.
 Boolean event arguments are booleans in API 3 across all interpreters.
 
+`worldJoin` indicates that player state is available; `worldLeave` indicates
+that it has been cleared. `screenChange` reports the actual current and
+previous game screens (including opening and closing chat or inventory).
+A loaded world can remain active while a menu is displayed. Use
+`Eclipse.screen.getCurrent()` for the current screen, for example
+`in_game_play_screen`, `chat_screen` or `pause_screen`. The optional
+fourth `entityHurt` argument is a boolean; do not require it in legacy
+three-argument callbacks.
+
 Example: clean up only your own HUD on world exit.
 
 ```lua
@@ -234,8 +244,20 @@ end)
 HUD position and size are normalized (0–1, top-left origin). Colors use
 #RRGGBB or #AARRGGBB (alpha first). Higher layers render above lower layers.
 Use stable distinct IDs for text and background. HUD text/rectangle IDs
-are scoped to the mod. Reusing an ID updates the element. Screen filter
-`world` limits rendering to the game HUD; `always` also allows menus.
+are scoped to the mod. Reusing an ID updates the element.
+
+| Screen filter | Visibility |
+|---|---|
+| `world` / `in_game` | While a world is loaded, including chat and inventory. |
+| `hud_only` / `world_only` | Only the active gameplay HUD, not chat, inventory or pause. |
+| `always` / `all` / `*` | Any screen. |
+| `menu` / `out_of_game` | When no world is loaded. |
+| `none` | Hidden. |
+| A screen identifier (e.g. `chat_screen`) | Case-insensitive match against the current screen name. |
+
+For controls or a HUD that must disappear in chat, explicitly use
+`hud_only`. Interactive widgets follow their screen filter for both
+drawing and input.
 
 Avoid global `hud.clear()`, `render.clear()` and `Eclipse.clearHud()`
 when you only want to remove your own element. Use `render.remove(id)` for text and rectangles; for other resources, use the matching removal method in their namespace.
@@ -324,9 +346,14 @@ Eclipse.settings.onChange((key, value) => {
 `Eclipse.commands.register(name, description, callback)` returns whether
 registration succeeds. The shorter `register(name, callback)` form is
 supported. Commands begin with a dot in chat; list registered commands
-with `.help`. The callback receives the array/list of arguments and the
+with `.help`. Dot commands are handled locally, clear the chat input and
+are not sent to a multiplayer server. They also work in multiplayer
+visual/info mode, subject to restrictions on gameplay-changing API methods.
+The callback receives the array/list of arguments and the
 raw command without the leading dot. Arguments are whitespace-separated,
-not shell-style quoted arguments. Use `commands.unregister(name)` and
+not shell-style quoted arguments. To display a private response, use
+`Eclipse.ui.showChat(message)`; use `Eclipse.player.inWorld()` before
+requesting coordinates or health. Use `commands.unregister(name)` and
 `commands.list()` for management.
 
 ```python

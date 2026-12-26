@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Eclipse Launcher scripting API 3 documentation for Lua, Python and JavaScript.">
+<title>MCP for AI assistants · Eclipse API Docs</title><link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><script src="assets/site.js" defer></script></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><button id="menu" class="icon-button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<a class="brand" href="index.html"><span class="eclipse-logo" aria-hidden="true"></span><span>Eclipse <b>API Docs</b></span></a>
+<span class="version">API 3</span><button class="search-open" id="open-search" aria-label="Search documentation"><span>⌕</span> Search documentation <kbd>Ctrl K</kbd></button>
+<button class="icon-button" id="theme" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+<a class="repo" href="https://github.com/m4theuswtfkkj/eclipse-api-docs">GitHub ↗</a></header>
+<div class="layout"><aside class="sidebar" id="sidebar" aria-label="Documentation navigation">
+<p class="nav-title">Documentation</p><nav><a href="index.html">Developer guide</a><a href="examples.html">Worked examples</a><a href="advanced.html">Advanced concepts</a><a href="api-reference.html">API reference</a><a href="modpe.html">ModPE compatibility</a><a href="mcp.html" aria-current="page">MCP for AI assistants</a></nav><details ><summary>API namespaces <span>58</span></summary><nav class="namespaces"><a href="api-reference.html#block">Block</a><a href="api-reference.html#eclipse">Eclipse</a><a href="api-reference.html#eclipseanim">Eclipse.anim</a><a href="api-reference.html#eclipseapi">Eclipse.api</a><a href="api-reference.html#eclipseaudio">Eclipse.audio</a><a href="api-reference.html#eclipsebus">Eclipse.bus</a><a href="api-reference.html#eclipsecamera">Eclipse.camera</a><a href="api-reference.html#eclipsechat">Eclipse.chat</a><a href="api-reference.html#eclipsecinema">Eclipse.cinema</a><a href="api-reference.html#eclipsecolor">Eclipse.color</a><a href="api-reference.html#eclipsecommands">Eclipse.commands</a><a href="api-reference.html#eclipsecrosshair">Eclipse.crosshair</a><a href="api-reference.html#eclipsecustomentity">Eclipse.customEntity</a><a href="api-reference.html#eclipsedebug">Eclipse.debug</a><a href="api-reference.html#eclipsedevice">Eclipse.device</a><a href="api-reference.html#eclipseentity">Eclipse.entity</a><a href="api-reference.html#eclipseevents">Eclipse.events</a><a href="api-reference.html#eclipsegame">Eclipse.game</a><a href="api-reference.html#eclipsehand">Eclipse.hand</a><a href="api-reference.html#eclipsehttp">Eclipse.http</a><a href="api-reference.html#eclipsehud">Eclipse.hud</a><a href="api-reference.html#eclipseinfo">Eclipse.info</a><a href="api-reference.html#eclipseinventory">Eclipse.inventory</a><a href="api-reference.html#eclipsemath">Eclipse.math</a><a href="api-reference.html#eclipsemobs">Eclipse.mobs</a><a href="api-reference.html#eclipsemodel">Eclipse.model</a><a href="api-reference.html#eclipsenet">Eclipse.net</a><a href="api-reference.html#eclipseoptions">Eclipse.options</a><a href="api-reference.html#eclipsepackets">Eclipse.packets</a><a href="api-reference.html#eclipseparticles">Eclipse.particles</a><a href="api-reference.html#eclipseplayer">Eclipse.player</a><a href="api-reference.html#eclipseraycast">Eclipse.raycast</a><a href="api-reference.html#eclipseregistry">Eclipse.registry</a><a href="api-reference.html#eclipserender">Eclipse.render</a><a href="api-reference.html#eclipserender3d">Eclipse.render3d</a><a href="api-reference.html#eclipsescreen">Eclipse.screen</a><a href="api-reference.html#eclipsesettings">Eclipse.settings</a><a href="api-reference.html#eclipseshader">Eclipse.shader</a><a href="api-reference.html#eclipsesky">Eclipse.sky</a><a href="api-reference.html#eclipsestorage">Eclipse.storage</a><a href="api-reference.html#eclipsetexture">Eclipse.texture</a><a href="api-reference.html#eclipsetime">Eclipse.time</a><a href="api-reference.html#eclipsetimer">Eclipse.timer</a><a href="api-reference.html#eclipsetouch">Eclipse.touch</a><a href="api-reference.html#eclipsetouchcircle">Eclipse.touchCircle</a><a href="api-reference.html#eclipseui">Eclipse.ui</a><a href="api-reference.html#eclipseuianim">Eclipse.uiAnim</a><a href="api-reference.html#eclipsevec3">Eclipse.vec3</a><a href="api-reference.html#eclipsewaypoints">Eclipse.waypoints</a><a href="api-reference.html#eclipseworld">Eclipse.world</a><a href="api-reference.html#entity">Entity</a><a href="api-reference.html#globals">Globals</a><a href="api-reference.html#item">Item</a><a href="api-reference.html#level">Level</a><a href="api-reference.html#modpe">ModPE</a><a href="api-reference.html#player">Player</a><a href="api-reference.html#server">Server</a><a href="api-reference.html#modpe-constants">ModPE constants</a></nav></details>
+</aside><main id="content" tabindex="-1"><div class="breadcrumbs">Documentation <span>/</span> MCP for AI assistants</div>
+<h1 id="eclipse-docs-mcp">Eclipse Docs MCP</h1>
+<p>Connect an AI coding assistant to the same public Eclipse API 3
+documentation used by this website. The server is read-only: it exposes
+the public guides, method signatures, return values, restrictions and
+examples for MCPE 0.14.3 and 0.15.10. It does not need the launcher,
+Minecraft binaries, a GitHub token or a Discord account.</p>
+<h2 id="install-locally">Install locally</h2>
+<p>Install Python 3.10 or later and <a href="https://docs.astral.sh/uv/">uv</a>, then clone the public
+repository:</p>
+<pre class="sh"><code>git clone https://github.com/m4theuswtfkkj/eclipse-api-docs.git
+cd eclipse-api-docs</code></pre>
+<p>The server uses the <a href="https://py.sdk.modelcontextprotocol.io/">official MCP Python
+SDK</a> via an inline script dependency. It runs over standard
+input/output and does not listen on a network port. Use the absolute
+path to the cloned directory in your client configuration.</p>
+<h2 id="connect-your-coding-assistant">Connect your coding
+assistant</h2>
+<p>For a client that accepts an MCP server configuration:</p>
+<pre class="json"><code>{
+  "mcpServers": {
+    "eclipse-docs": {
+      "command": "uv",
+      "args": ["run", "--script", "/absolute/path/eclipse-api-docs/mcp_server.py"]
+    }
+  }
+}</code></pre>
+<p>For Codex CLI, run from the cloned repository:</p>
+<pre class="sh"><code>codex mcp add eclipse-docs -- uv run --script "$(pwd)/mcp_server.py"</code></pre>
+<p>If you already have the supported SDK installed, you can also launch
+the server with
+<code>python3 /absolute/path/eclipse-api-docs/mcp_server.py</code>. For
+clients such as Claude Desktop or other editors, use the equivalent
+stdio configuration supported by that client.</p>
+<h2 id="available-tools">Available tools</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>list_docs</code></td>
+<td>List public documentation pages and their sections.</td>
+</tr>
+<tr class="even">
+<td><code>search_docs</code></td>
+<td>Search method names and guide contents; results include source
+links.</td>
+</tr>
+<tr class="odd">
+<td><code>get_api</code></td>
+<td>Look up an exact public API member with signature, return type and
+behavior.</td>
+</tr>
+<tr class="even">
+<td><code>read_doc</code></td>
+<td>Read a public guide, selected section or paginated reference
+text.</td>
+</tr>
+</tbody>
+</table>
+<p>Markdown pages are also exposed as read-only MCP resources. The
+documentation does not allow the assistant to execute mods, modify the
+launcher, or inspect arbitrary local files.</p>
+<h2 id="example-requests">Example requests</h2>
+<ul>
+<li>"Find the correct Lua API for a HUD that disappears in chat."</li>
+<li>"Look up Eclipse.commands.register and create a JavaScript
+example."</li>
+<li>"Read the worked Python example and explain the lifecycle
+callbacks."</li>
+<li>"Check which effects are available in API 3 and whether they require
+a local world."</li>
+</ul>
+<p>Ask your assistant to consult the MCP before writing a mod, and to
+cite the returned documentation URLs instead of guessing method
+names.</p>
+<h2 id="update">Update</h2>
+<p>Run <code>git pull</code> in the cloned documentation repository and
+restart the MCP connection. The server reads the Markdown in that
+checkout, rather than maintaining a separate copy of the API.</p>
+<p>This setup is a <strong>local MCP server</strong>, not a hosted
+public HTTP endpoint. The documentation website can host static files,
+but a remote MCP endpoint would require a separate running service.</p>
+<footer> ECLIPSE API 3 <span> · </span><a href="mcp.md">View Markdown</a><span> · </span><a href="https://github.com/m4theuswtfkkj/eclipse-api-docs">Documentation repository</a></footer></main>
+<aside class="toc"><p class="nav-title">On this page</p><nav><a href="#install-locally">Install locally</a><a href="#connect-your-coding-assistant">Connect your coding
+assistant</a><a href="#available-tools">Available tools</a><a href="#example-requests">Example requests</a><a href="#update">Update</a></nav></aside></div>
+<dialog id="search-dialog" aria-labelledby="search-label"><form method="dialog" class="search-top"><label id="search-label" for="search-input">Search documentation</label><button class="icon-button" aria-label="Close search">×</button></form><input type="search" id="search-input" placeholder="Search methods, namespaces, guides…" autocomplete="off"><div id="results" aria-live="polite"></div></dialog>
+</body></html>
